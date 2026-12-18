@@ -1,0 +1,10 @@
+.navbar-brand.logo {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.navbar-brand.logo img {
+  width: 40%;
+  height: auto;
+}

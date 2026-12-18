@@ -4,7 +4,7 @@
 title: A Primer On Modern Control Algorithms
 author: Hieu Dao Trung (@hiedt)
 copyright: "2024-2026"
-logo: assets/APOMCA_jl_light.png
+logo: assets/apomca.svg
 
 # Force re-execution of notebooks on each build.
 # See https://jupyterbook.org/content/execute.html
@@ -54,6 +54,7 @@ only_build_toc_files: true
 # Sphinx config to host on ReadTheDocs
 sphinx:
   config:
+    html_favicon: assets/apomca.svg
     bibtex_reference_style: author_year
     html_static_path:
       - _static
@@ -61,6 +62,7 @@ sphinx:
       - admonition.css
       - prev_next.css
       - margin_content.css
+      - logo.css
     intersphinx_mapping:
       ebp:
         - "https://executablebooks.org/en/latest/"
