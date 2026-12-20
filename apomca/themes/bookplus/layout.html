@@ -1,0 +1,6 @@
+{% extends "sphinx_book_theme/layout.html" %}
+
+{# The site root redirects to the first article, not a previous page. #}
+{% if prev and prev.link == pathto(root_doc) %}
+  {% set prev = none %}
+{% endif %}

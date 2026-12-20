@@ -11,7 +11,7 @@
 
 .prev-next-area a {
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-rows: auto auto;
     align-content: center;
     column-gap: 0.65rem;
@@ -120,6 +120,7 @@
 }
 
 .prev-next-area .prev-next-title {
+    min-width: 0;
     color: var(--pst-color-text-base) !important;
     font-size: 1rem;
     line-height: 1.25;
@@ -139,7 +140,7 @@
     }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 540px) {
     .prev-next-area {
         flex-direction: column;
     }
@@ -147,5 +148,6 @@
     .prev-next-area a {
         flex-basis: 84px;
         width: 100%;
+        max-width: 100%; /* Override the theme's 45% cap when stacked. */
     }
 }
