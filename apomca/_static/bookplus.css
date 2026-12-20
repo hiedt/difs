@@ -137,6 +137,42 @@
   box-shadow: none;
 }
 
+/* Keep the chapter scrollbar slim without narrowing its drag target. */
+@media (forced-colors: none) {
+  .bd-sidebar-primary {
+    --chapter-thumb: color-mix(in srgb, var(--pst-color-text-muted) 60%, transparent);
+  }
+
+  .bd-sidebar-primary::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  .bd-sidebar-primary::-webkit-scrollbar-button {
+    display: none;
+  }
+
+  .bd-sidebar-primary::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .bd-sidebar-primary::-webkit-scrollbar-thumb {
+    background: var(--chapter-thumb) padding-box;
+    border: 2px solid transparent;
+    border-radius: 1rem;
+  }
+
+  .bd-sidebar-primary::-webkit-scrollbar-thumb:hover {
+    background-color: var(--pst-color-text-muted);
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    .bd-sidebar-primary {
+      scrollbar-width: thin;
+      scrollbar-color: var(--chapter-thumb) transparent;
+    }
+  }
+}
+
 /* The article header row only carries the "On this page" (≡) toggle.
    Collapse it so page titles start at a uniform height on every page;
    the toggle floats at the content's top-right edge, stuck to the top of
