@@ -1,0 +1,14 @@
+<nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        {% if not suppress_sidebar_toctree(startdepth=1, includehidden=True) %}
+        {{- generate_toctree_html(
+            startdepth=1,
+            kind="sidebar",
+            maxdepth=theme_max_navbar_depth|int,
+            collapse=theme_collapse_navbar|tobool,
+            includehidden=True,
+            titles_only=True,
+            show_nav_level=theme_show_navbar_depth|int) }}
+        {% endif %}
+    </div>
+</nav>

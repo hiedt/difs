@@ -1,0 +1,19 @@
+{# Reuse the desktop list without nesting another dropdown. #}
+<div class="dropdown bookplus-book-menu">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+          aria-expanded="false" aria-label="{{ _('Books') }}">
+    <span class="bookplus-book-menu__label">Books</span>
+  </button>
+  <div class="dropdown-menu">
+    {% with theme_header_links_before_dropdown=999 %}
+      {% include "book-navbar-nav.html" %}
+    {% endwith %}
+  </div>
+</div>
+<script>
+  (function () {
+    const menu = document.querySelector(".bookplus-book-menu");
+    const active = menu.querySelector(".nav-item.current .nav-link");
+    if (active) menu.querySelector(".bookplus-book-menu__label").textContent = active.textContent.trim();
+  })();
+</script>

@@ -51,10 +51,22 @@ parse:
 
 only_build_toc_files: true
 
+exclude_patterns:
+  - .venv/**
+  - themes/**
+
 # Sphinx config to host on ReadTheDocs
 sphinx:
+  recursive_update: true  # Merge theme options with Jupyter Book's repository settings.
   config:
+    html_theme: bookplus
+    html_theme_path:
+      - themes
     html_favicon: assets/apomca.svg
+    html_additional_pages:
+      content/intro: legacy-intro.html
+    html_theme_options:
+      search_bar_text: Search all
     bibtex_reference_style: author_year
     html_static_path:
       - _static
@@ -63,6 +75,7 @@ sphinx:
       - prev_next.css
       - margin_content.css
       - logo.css
+      - bookplus.css
     intersphinx_mapping:
       ebp:
         - "https://executablebooks.org/en/latest/"

@@ -1,0 +1,57 @@
+{% if theme_navbar_start or theme_navbar_center or theme_navbar_end or theme_navbar_persistent %}
+<div class="bd-header__inner bd-page-width">
+  {% if theme_navbar_start %}
+  <div class="navbar-header-items__start">
+    {% for navbar_item in theme_navbar_start %}
+      <div class="navbar-item">{% include navbar_item %}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <div class="navbar-header-items">
+    {% if theme_navbar_persistent %}
+    <div class="navbar-header-items__center">
+      {% for navbar_item in theme_navbar_persistent %}
+        <div class="navbar-item navbar-persistent--container">
+          {% include navbar_item %}
+        </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {# Mobile-only icon search sits before the function buttons so the
+       collapsed header reads: search, Git, Suggest edit, download,
+       fullscreen, theme — all always visible, never collapsed. #}
+    <div class="navbar-item bookplus-mobile-only">
+      {% include "search-button.html" %}
+    </div>
+    {% if theme_navbar_end %}
+    <div class="navbar-header-items__end">
+      {% for navbar_item in theme_navbar_end %}
+        <div class="navbar-item">{% include navbar_item %}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+{# Second row of the sticky header. At >=960px it shows the book tabs, one
+   per top-level TOC entry. Below 960px it keeps a compact version: the
+   site-nav toggle followed by a dropdown selector showing the current
+   book. #}
+{% if theme_navbar_center %}
+<div class="bd-header__inner bd-page-width bookplus-tabs-row">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="{{ _('Site navigation') }}">
+    <svg aria-hidden="true" viewBox="0 0 21 18" preserveAspectRatio="none">
+      <path d="M1.5 1.5H19.5M1.5 9H19.5M1.5 16.5H19.5"
+            stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div class="navbar-item bookplus-mobile-only">
+    {% include "book-book-menu.html" %}
+  </div>
+  {% for navbar_item in theme_navbar_center %}
+    <div class="navbar-item bookplus-desktop-tabs">{% include navbar_item %}</div>
+  {% endfor %}
+</div>
+{% endif %}
+{% include "book-fullscreen-persist.html" %}
+{% endif %}

@@ -1,0 +1,56 @@
+{# Makes the stock sphinx-book-theme fullscreen button persistent and
+   state-aware:
+   - Wraps toggleFullScreen so the desired state is remembered in
+     localStorage; on every page load a remembered "on" state re-requests
+     fullscreen (allowed without a gesture when the navigation itself was
+     user-activated; otherwise retried on the first click/keypress).
+   - Exiting by Esc or by the button clears the flag.
+   - Swaps the icon: fa-expand (enter fullscreen) vs fa-compress (exit
+     fullscreen) on all .btn-fullscreen-button instances. #}
+<script>
+  (function () {
+    var KEY = "apomca-fullscreen";
+    function docElm() { return document.documentElement; }
+    function isFs() {
+      return !!(document.fullscreenElement || document.webkitFullscreenElement);
+    }
+    function req() {
+      var d = docElm();
+      var f = d.requestFullscreen || d.webkitRequestFullscreen;
+      return f ? f.call(d) : Promise.reject(new Error("no fullscreen api"));
+    }
+    function paintIcons() {
+      var icon = isFs() ? "fa-compress" : "fa-expand";
+      document
+        .querySelectorAll(".btn-fullscreen-button .btn__icon-container")
+        .forEach(function (c) {
+          c.innerHTML = '<i class="fa-solid ' + icon + '"></i>';
+        });
+    }
+    document.addEventListener("fullscreenchange", function () {
+      if (!isFs()) localStorage.removeItem(KEY);
+      paintIcons();
+    });
+    var orig = window.toggleFullScreen;
+    window.toggleFullScreen = function () {
+      if (isFs()) localStorage.removeItem(KEY);
+      else localStorage.setItem(KEY, "1");
+      orig();
+    };
+    if (localStorage.getItem(KEY) === "1" && !isFs()) {
+      var restore = req();
+      if (restore && restore.catch) {
+        restore.catch(function () {
+          function retry() {
+            req();
+            document.removeEventListener("click", retry);
+            document.removeEventListener("keydown", retry);
+          }
+          document.addEventListener("click", retry);
+          document.addEventListener("keydown", retry);
+        });
+      }
+    }
+    paintIcons();
+  })();
+</script>

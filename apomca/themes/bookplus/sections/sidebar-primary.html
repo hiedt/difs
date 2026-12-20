@@ -1,0 +1,18 @@
+{% block docs_sidebar %}
+  {# Unlike PyData, keep the drawer navigation-only at every width. #}
+  {% if sidebars %}
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+      {%- for sidebartemplate in sidebars %}
+        <div class="sidebar-primary-item">{%- include sidebartemplate %}</div>
+      {%- endfor %}
+    </div>
+  {% endif %}
+  {# Items that will snap to the bottom of the screen #}
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+    {%- for sidebartemplate in theme_primary_sidebar_end %}
+      <div class="sidebar-primary-item">{%- include sidebartemplate %}</div>
+    {%- endfor %}
+  </div>
+  {# add the rtd flyout in the sidebar if existing #}
+  <div id="rtd-footer-container"></div>
+{% endblock docs_sidebar %}

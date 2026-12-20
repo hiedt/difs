@@ -1,0 +1,61 @@
+{# Avoid .theme-switch-button: PyData binds its click-to-cycle handler there. #}
+{% set modes = [("auto", "display", _("System")), ("light", "sun", _("Light")), ("dark", "moon", _("Dark"))] %}
+<script>
+document.write(`
+  <div class="dropdown bookplus-theme-switcher">
+    <button class="btn btn-sm nav-link pst-navbar-icon dropdown-toggle" type="button"
+            title="{{ _('light/dark') }}" aria-label="{{ _('light/dark') }}"
+            data-bs-toggle="dropdown" aria-expanded="false">
+      {% for mode, icon, label in modes %}
+      <i class="theme-switch fa-solid fa-{{ icon }} fa-lg" data-mode="{{ mode }}"></i>
+      {% endfor %}
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end">
+      {% for mode, icon, label in modes %}
+      <li>
+        <button class="dropdown-item bookplus-theme-option" type="button" data-mode="{{ mode }}">
+          <i class="fa-solid fa-{{ icon }}"></i> {{ label }}
+          <i class="fa-solid fa-check ms-auto bookplus-theme-check"></i>
+        </button>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+`);
+</script>
+<script>
+(function () {
+  var media = window.matchMedia("(prefers-color-scheme: dark)");
+  function resolvedTheme(mode) {
+    return mode === "auto" ? (media.matches ? "dark" : "light") : mode;
+  }
+  function markActive() {
+    var mode = document.documentElement.dataset.mode || "auto";
+    document.querySelectorAll(".bookplus-theme-option").forEach(function (el) {
+      el.classList.toggle("bookplus-theme-active", el.dataset.mode === mode);
+    });
+  }
+  function setMode(mode) {
+    var theme = resolvedTheme(mode);
+    document.documentElement.dataset.mode = mode;
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("mode", mode);
+    localStorage.setItem("theme", theme);
+    document.querySelectorAll(".dropdown-menu").forEach(function (el) {
+      el.classList.toggle("dropdown-menu-dark", theme === "dark");
+    });
+    markActive();
+  }
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest(".bookplus-theme-option");
+    if (btn) setMode(btn.dataset.mode);
+  });
+  media.addEventListener("change", function () {
+    if (document.documentElement.dataset.mode === "auto") {
+      document.documentElement.dataset.theme = resolvedTheme("auto");
+    }
+  });
+  if (document.readyState !== "loading") markActive();
+  else document.addEventListener("DOMContentLoaded", markActive);
+})();
+</script>

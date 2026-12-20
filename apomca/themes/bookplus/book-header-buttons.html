@@ -1,0 +1,27 @@
+{% from "macros/buttons.html" import render_funcs with context %}
+
+{% set download_labels = {
+  "download-source-button": _("Download Markdown"),
+  "download-pdf-button": _("Download PDF"),
+} %}
+
+<div class="article-header-buttons">
+{% for group in header_buttons %}
+  {# Only the repository and issue links need standalone buttons. #}
+  {% for button in (group.buttons if group.label == "source-buttons" else [group]) %}
+    {% set opts = button.copy() %}
+    {% set kind = opts.pop("type") %}
+    {% if group.label == "source-buttons" %}
+      {% set opts = dict(opts, text="", tooltip=_("Suggest edit") if button.label == "source-issues-button" else button.tooltip) %}
+    {% elif group.label == "download-buttons" %}
+      {% set items = [] %}
+      {% for item in group.buttons %}
+        {% set unused = items.append(dict(item, text=download_labels.get(item.label, item.text))) %}
+      {% endfor %}
+      {% set opts = dict(opts, buttons=items) %}
+    {% endif %}
+    {{ render_funcs[kind](**opts) }}
+  {% endfor %}
+{% endfor %}
+{% include "book-theme-switcher.html" %}
+</div>
