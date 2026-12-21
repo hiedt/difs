@@ -3,22 +3,49 @@
 
 format: jb-book
 root: index
+# Books are top-level chapters. Within a book, use a captioned subtree
+# for each chapter folder and sections for its clickable pages.
 chapters:
   - file: content/intro/index
+    title: Intro
     sections:
-      - file: content/intro/welcome
-      # - file: content/contribution_guide
-  - file: content/dynamical_systems/index
+      - file: content/intro/reader_guide
+      - file: content/intro/study_roadmap
+      - file: content/intro/contrib_guide
+      - file: content/intro/about
+  - file: content/system_modeling/index
+    title: System Modeling
     sections:
-      - file: content/dynamical_systems/sys_about
-      - file: content/dynamical_systems/sys_char
+      - file: content/system_modeling/sys_about
+      - file: content/system_modeling/sys_char
         sections:
-          - file: content/dynamical_systems/sys_reach_stab
-          - file: content/dynamical_systems/sys_lti
-          - file: content/dynamical_systems/sys_ctrl_obs
-  - file: content/traditional_methods/index
+          - file: content/system_modeling/sys_reach_stab
+          - file: content/system_modeling/sys_lti
+          - file: content/system_modeling/sys_ctrl_obs
+  - file: content/signal_processing/index
+    title: Signal Processing
     sections:
-      - file: content/traditional_methods/pid
+      - file: content/signal_processing/parameter_estimation
+        sections:
+          - file: content/signal_processing/least_squared_error
+          - file: content/signal_processing/minimum_variance
+          - file: content/signal_processing/maximum_likelihood
+          - file: content/signal_processing/maximum_a_priori
+          - file: content/signal_processing/minimum_mean_squared_error
+      - file: content/signal_processing/batch_state_estimation
+      - file: content/signal_processing/sequential_state_estimation
+        sections:
+          - file: content/signal_processing/kalman_filter
+          - file: content/signal_processing/extended_kalman_filter
+          - file: content/signal_processing/discrete_kalman_filter
+  - file: content/classical_controllers/index
+    title: Classical Controllers
+    sections:
+      - file: content/classical_controllers/pid
+  - file: content/optimal_control/index
+    sections:
+      - file: content/optimal_control/linear_quadratic_regulator
+      - file: content/optimal_control/model_predictive_control
   - file: content/fault_tolerant_control/index
     sections:
       - file: content/fault_tolerant_control/ftc_fundamentals
@@ -27,30 +54,19 @@ chapters:
         sections:
           - file: content/fault_tolerant_control/two_tank
       - file: content/fault_tolerant_control/parity_method
-  - file: content/statistical_signal_processing/index
-    sections:
-      - file: content/statistical_signal_processing/parameter_estimation
+  - file: content/appendices/index
+    title: Appendices
+    subtrees:
+      - sections:
+          - file: content/appendices/glossary
+          - file: content/appendices/nomenclature
+      - caption: Calculus
         sections:
-          - file: content/statistical_signal_processing/least_squared_error
-          - file: content/statistical_signal_processing/minimum_variance
-          - file: content/statistical_signal_processing/maximum_likelihood
-          - file: content/statistical_signal_processing/maximum_a_priori
-          - file: content/statistical_signal_processing/minimum_mean_squared_error
-      - file: content/statistical_signal_processing/sequential_state_estimation
+          - file: content/appendices/calculus/variational_calculus
+      - caption: Probability and Statistics
         sections:
-          - file: content/statistical_signal_processing/kalman_filter.md
-          - file: content/statistical_signal_processing/extended_kalman_filter.md
-          - file: content/statistical_signal_processing/discrete_kalman_filter.md
-  - file: content/optimal_control/index
-    sections:
-      - file: content/optimal_control/linear_quadratic_regulator
-  - file: content/devin/index
-    # sections:
-    #   - file: content/devin/<page>
-  - file: content/math_review/index
-    sections:
-      - file: content/math_review/prob_stat_review
-        sections:
-          - file: content/math_review/random_variables
-          - file: content/math_review/estimators
-          - file: content/math_review/hypothesis_testing
+          - file: content/appendices/prob_stat_review/prob_stat_review
+            title: Overview
+          - file: content/appendices/prob_stat_review/random_variables
+          - file: content/appendices/prob_stat_review/estimators
+          - file: content/appendices/prob_stat_review/hypothesis_testing

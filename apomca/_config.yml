@@ -65,8 +65,12 @@ sphinx:
     html_favicon: assets/apomca.svg
     html_additional_pages:
       content/intro: legacy-intro.html
+      content/intro/welcome: legacy-intro.html
     html_theme_options:
+      logo:
+        link: content/intro/index
       search_bar_text: Search all
+      show_navbar_depth: 1  # Keep chapter captions expanded and non-interactive.
     bibtex_reference_style: author_year
     html_static_path:
       - _static
