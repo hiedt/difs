@@ -172,7 +172,7 @@ Basic architecture of a fault-tolerant system
 
 Replacing a defected device during maintenance is easy but during operation is almost infeasible. One strategy in this case is to install (at least) two identical devices and switch between them if one becomes faulty. For example, if a sensor is prone to error, duplicate it; if an actuator is occasionally down, also duplicate it. This setup, aka. *physical redundancy*, soon becomes very expensive (e.g., debugging time, cost, weight, etc.) for complex machinery.
 
-A better solution is to take advantage of the system's mathematical model, aka. *analytical redundancy*, to estimate the nominal state even when faults occur, resulting timely diagnosis and correction. In reality, engineers usually {hoverxref}`combine both types <coupled_tanks>` to cover a wider range of issues. With the power of {hoverxref}`observers <observability>`, **not** every critical component needs to have an identical twin. In fact, you will see in many examples that adding one sensor (physical) is sufficient to estimate other components' status (analytical).
+A better solution is to take advantage of the system's mathematical model, aka. *analytical redundancy*, to estimate the nominal state even when faults occur, resulting timely diagnosis and correction. In reality, engineers usually {hoverxref}`combine both types <coupled_tanks>` to cover a wider range of issues. With the power of {ref}`observers <observability>`, **not** every critical component needs to have an identical twin. In fact, you will see in many examples that adding one sensor (physical) is sufficient to estimate other components' status (analytical).
 
 ```{important}
 It is true-by-definition that redundancy is prerequisite in every fault-tolerant system.
