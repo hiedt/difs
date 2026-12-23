@@ -104,7 +104,19 @@ sphinx:
         - null
     hoverxref_intersphinx:
       - "sphinxproof"
+      - "ebp"
+      - "sphinx"
+    hoverxref_roles:
+      - "term"
+      - "doc"
+    hoverxref_domains:
+      - "prf"
     hoverxref_auto_ref: true
+    hoverxref_role_types:
+      hoverxref: "modal"
+      ref: "tooltip"
+      term: "tooltip"
+      doc: "modal"
     mathjax3_config:
       tex:
         macros:
