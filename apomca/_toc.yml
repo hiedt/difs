@@ -18,14 +18,18 @@ chapters:
     subtrees:
       - sections:
           - file: content/system_analysis/sys_about
+      - caption: First-principle Modeling
+        sections:
+          - file: content/system_analysis/first_principle_modeling/newtonian_mechanics
+          - file: content/system_analysis/first_principle_modeling/lagrangian_mechanics
+          - file: content/system_analysis/first_principle_modeling/hamiltonian_mechanics
+          - file: content/system_analysis/first_principle_modeling/transfer_function
+          - file: content/system_analysis/first_principle_modeling/state_space
       - caption: Characters of Dynamical Systems
         sections:
           - file: content/system_analysis/system_characters/sys_lti
           - file: content/system_analysis/system_characters/sys_reach_stab
           - file: content/system_analysis/system_characters/sys_ctrl_obs
-      - caption: First-principle Modeling
-        sections:
-          - file: content/system_analysis/physical_modeling/lagrangian_mechanics
       - caption: Parameter Estimation
         sections:
           - file: content/system_analysis/parameter_estimation/least_squared_error
@@ -33,9 +37,9 @@ chapters:
           - file: content/system_analysis/parameter_estimation/minimum_variance
           - file: content/system_analysis/parameter_estimation/maximum_a_priori
           - file: content/system_analysis/parameter_estimation/minimum_mean_squared_error
-      - caption: System Identification
-        sections:
-          - file: content/system_analysis/system_identification/linear_si
+      # - caption: System Identification
+      #   sections:
+      #     - file: content/system_analysis/system_identification/linear_si
   - file: content/signal_processing/index
     title: Signal Processing
     subtrees:

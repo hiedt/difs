@@ -139,4 +139,5 @@ sphinx:
     - sphinx_examples
     - hoverxref.extension
     - sphinx_design
+    - sphinxcontrib.mermaid
     # - sphinx_xref_graph #TODO: an extension explicitly used with bookplus
