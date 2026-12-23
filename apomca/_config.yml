@@ -104,6 +104,7 @@ sphinx:
         - null
     hoverxref_intersphinx:
       - "sphinxproof"
+    hoverxref_auto_ref: true
     mathjax3_config:
       tex:
         macros:

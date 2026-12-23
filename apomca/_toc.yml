@@ -13,35 +13,44 @@ chapters:
       - file: content/intro/study_roadmap
       - file: content/intro/contrib_guide
       - file: content/intro/about
-  - file: content/system_modeling/index
-    title: System Modeling
-    sections:
-      - file: content/system_modeling/sys_about
-      - file: content/system_modeling/sys_char
+  - file: content/system_analysis/index
+    title: System Analysis
+    subtrees:
+      - sections:
+          - file: content/system_analysis/sys_about
+      - caption: Characters of Dynamical Systems
         sections:
-          - file: content/system_modeling/sys_reach_stab
-          - file: content/system_modeling/sys_lti
-          - file: content/system_modeling/sys_ctrl_obs
+          - file: content/system_analysis/system_characters/sys_lti
+          - file: content/system_analysis/system_characters/sys_reach_stab
+          - file: content/system_analysis/system_characters/sys_ctrl_obs
+      - caption: First-principle Modeling
+        sections:
+          - file: content/system_analysis/physical_modeling/lagrangian_mechanics
+      - caption: Parameter Estimation
+        sections:
+          - file: content/system_analysis/parameter_estimation/least_squared_error
+          - file: content/system_analysis/parameter_estimation/maximum_likelihood
+          - file: content/system_analysis/parameter_estimation/minimum_variance
+          - file: content/system_analysis/parameter_estimation/maximum_a_priori
+          - file: content/system_analysis/parameter_estimation/minimum_mean_squared_error
+      - caption: System Identification
+        sections:
+          - file: content/system_analysis/system_identification/linear_si
   - file: content/signal_processing/index
     title: Signal Processing
-    sections:
-      - file: content/signal_processing/parameter_estimation
+    subtrees:
+      - caption: Batch State Estimation
         sections:
-          - file: content/signal_processing/least_squared_error
-          - file: content/signal_processing/minimum_variance
-          - file: content/signal_processing/maximum_likelihood
-          - file: content/signal_processing/maximum_a_priori
-          - file: content/signal_processing/minimum_mean_squared_error
-      - file: content/signal_processing/batch_state_estimation
-      - file: content/signal_processing/sequential_state_estimation
+          - file: content/signal_processing/batch/batch_state_estimation
+      - caption: Sequential State Estimation
         sections:
-          - file: content/signal_processing/kalman_filter
-          - file: content/signal_processing/extended_kalman_filter
-          - file: content/signal_processing/discrete_kalman_filter
-  - file: content/classical_controllers/index
-    title: Classical Controllers
+          - file: content/signal_processing/sequential/kalman_filter
+          - file: content/signal_processing/sequential/extended_kalman_filter
+          - file: content/signal_processing/sequential/discrete_kalman_filter
+  - file: content/classical_control/index
+    title: Classical Control
     sections:
-      - file: content/classical_controllers/pid
+      - file: content/classical_control/pid
   - file: content/optimal_control/index
     sections:
       - file: content/optimal_control/linear_quadratic_regulator
