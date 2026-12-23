@@ -2,6 +2,7 @@
 
 The following code examples show how MyST Markdown renders tabbed code blocks by using Jupyter Book.
 
+(parity-code-pym)=
 ````{tab-set}
 ```{tab-item} Python
 ```python
