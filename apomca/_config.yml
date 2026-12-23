@@ -109,6 +109,8 @@ sphinx:
     hoverxref_roles:
       - "term"
       - "doc"
+      - "ref"
+      - "prf:ref"
     hoverxref_domains:
       - "prf"
     hoverxref_auto_ref: true
@@ -117,6 +119,7 @@ sphinx:
       ref: "tooltip"
       term: "tooltip"
       doc: "modal"
+    hoverxref_mathjax: true
     mathjax3_config:
       tex:
         macros:
