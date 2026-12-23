@@ -11,6 +11,8 @@ Given a system, the first thing we must know is how it behaves. This can be done
 
 Please refer to {prf:ref}`this theorem <orthogonal-projection-theorem>`.
 
+Also read from Sphinx's {term}`sphinx:environment` for better understanding.
+
 ## System Identification
 
 If that mathematical model cannot be derived from physics (aka. _first-principle techniques_, because it's too complicated), we can instead estimate it using _system identification_. A typical system identification process usually involves four steps:
