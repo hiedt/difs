@@ -9,8 +9,6 @@ Given a system, the first thing we must know is how it behaves. This can be done
 - How do we estimate the value of some internal states, given just the input and output, without directly measuring them?
 - etc.
 
-Please refer to {hoverxref}`orthogonal-projection-theorem`.
-
 ## System Identification
 
 If that mathematical model cannot be derived from physics (aka. _first-principle techniques_, because it's too complicated), we can instead estimate it using _system identification_. A typical system identification process usually involves four steps:
