@@ -431,3 +431,20 @@ div#searchbox p.highlight-link {
   display: inline-flex;
   justify-content: center;
 }
+
+/* Hoverxref previews follow the active page theme. */
+.tooltipster-bookplus .tooltipster-box {
+  background: var(--pst-color-background);
+  border: 1px solid var(--pst-color-border);
+}
+
+.tooltipster-bookplus .tooltipster-content {
+  color: inherit;
+  line-height: inherit;
+  padding: 1rem;
+}
+
+.tooltipster-bookplus .tooltipster-arrow,
+.tooltipster-bookplus .headerlink {
+  display: none;
+}

@@ -114,6 +114,7 @@ sphinx:
       # - "ref" # Set with hoverxref_auto_ref
       - "term"
     hoverxref_auto_ref: true
+    hoverxref_tooltip_theme: ["tooltipster-bookplus"]
     hoverxref_role_types:
       # doc: "modal" # Unsupported https://github.com/readthedocs/sphinx-hoverxref/issues/18
       hoverxref: "modal"
