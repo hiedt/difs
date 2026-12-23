@@ -96,23 +96,26 @@ sphinx:
       nbformat:
         - "https://nbformat.readthedocs.io/en/latest"
         - null
+      readthedocs:
+        - "https://docs.readthedocs.io/en/stable/"
+        - null
       sd:
         - "https://sphinx-design.readthedocs.io/en/latest"
         - null
       sphinxproof:
         - "https://sphinx-proof.readthedocs.io/en/latest/"
         - null
-    hoverxref_intersphinx:
+    hoverxref_intersphinx: # Choose only from `intersphinx_mapping`
       - "ebp"
       - "sphinx"
-      - "sphinxproof"
+      - "readthedocs"
     hoverxref_roles:
-      - "doc"
+      # - "doc" # Unsupported https://github.com/readthedocs/sphinx-hoverxref/issues/18
       - "ref"
       - "term"
-    hoverxref_auto_ref: true
+    # hoverxref_auto_ref: true  # Not all {ref} needs preview
     hoverxref_role_types:
-      doc: "modal"
+      # doc: "modal" # Unsupported https://github.com/readthedocs/sphinx-hoverxref/issues/18
       hoverxref: "modal"
       ref: "tooltip"
       term: "tooltip"
