@@ -102,10 +102,11 @@ sphinx:
       sphinxproof:
         - "https://sphinx-proof.readthedocs.io/en/latest/"
         - null
-    hoverxref_intersphinx:
-      - "sphinxproof"
-      - "ebp"
-      - "sphinx"
+    # hoverxref_intersphinx:
+    #   - "sphinxproof"
+    #   - "ebp"
+    #   - "sphinx"
+    #   - "randomerror"
     hoverxref_roles:
       - "term"
       - "doc"
