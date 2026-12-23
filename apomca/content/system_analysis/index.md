@@ -9,9 +9,7 @@ Given a system, the first thing we must know is how it behaves. This can be done
 - How do we estimate the value of some internal states, given just the input and output, without directly measuring them?
 - etc.
 
-Please refer to {prf:ref}`orthogonal-projection-theorem`.
-
-Also read from Sphinx's {term}`sphinx:environment` for better understanding.
+Please refer to {hoverxref}`orthogonal-projection-theorem`.
 
 ## System Identification
 
