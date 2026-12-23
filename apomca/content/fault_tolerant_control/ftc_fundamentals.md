@@ -68,25 +68,6 @@ Fault tolerance is an ability to work fine under faults. In other words, a fault
 - prevent a fault from causing a failure (system level).
 - prevent a failure from causing a danger (eco-system level).
 
-(orthogonal-projection-theorem)=
-````{prf:theorem} Orthogonal Projection Theorem
-Given $y \in \mathbb R^n$ and linear subspace $S \subset \mathbb R^n$,
-there exists a unique solution to the minimization problem
-
-```{math}
-\hat y := \argmin_{z \in S} \|y - z\|
-```
-
-The minimizer $\hat y$ is the unique vector in $\mathbb R^n$ that satisfies
-
-* $\hat y \in S$
-
-* $y - \hat y \perp S$
-
-
-The vector $\hat y$ is called the **orthogonal projection** of $y$ onto $S$.
-````
-
 Safety refers to the absence of danger. If the controller cannot maintain a safe status, i.e., system performance crosses the red line, another entity called *a safety system*:
 
 - is implemented as a separate part, hardware and software-wise.
@@ -95,7 +76,7 @@ Safety refers to the absence of danger. If the controller cannot maintain a safe
 As they are complementary and equally important, you can usually find both in most industrial settings. This partition allows fault-tolerant control development to be free from safety standard compliance.
 
 ```{admonition} Scope of Work
-Safety and safety system are <u>not</u> discussed further in this blog.
+Safety and safety system are <u>not</u> discussed in this blog.
 ```
 
 ### Fault vs. Other Factors
