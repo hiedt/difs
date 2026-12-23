@@ -111,15 +111,16 @@ sphinx:
       - "readthedocs"
     hoverxref_roles:
       # - "doc" # Unsupported https://github.com/readthedocs/sphinx-hoverxref/issues/18
-      - "ref"
+      # - "ref" # Set with hoverxref_auto_ref
       - "term"
-    # hoverxref_auto_ref: true  # Not all {ref} needs preview
+    hoverxref_auto_ref: true
     hoverxref_role_types:
       # doc: "modal" # Unsupported https://github.com/readthedocs/sphinx-hoverxref/issues/18
       hoverxref: "modal"
       ref: "tooltip"
       term: "tooltip"
     hoverxref_mathjax: true
+    hoverxref_sphinxtabs: true
     mathjax3_config:
       tex:
         macros:
