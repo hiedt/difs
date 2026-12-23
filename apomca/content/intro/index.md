@@ -27,7 +27,7 @@ This blog does not have any numbered chapters. Instead, it is a Wiki of pages wi
   - Fault diagnosis & recovery
   - Safety standard and failure mode analysis
 
-To make the best use of this blog, please refer to the {doc}`user manual <reader_guide>`.
+To make the best use of this blog, please refer to the {hoverxref}`user manual <reader_guide>`.
 
 ## Target Audiences
 
