@@ -1,4 +1,3 @@
-(reader_guide)=
 # Reader Guide
 
 To use this blog effectively, readers are advised against sequentially jumping through page by page. It is better to start by searching a keyword, e.g., "observability", for the most relevant entry point, then continue expanding to other topics via reference links. Tags is also an effective way to query. Newbies with zero experience can get started with the easiest application: [balance an inverted pendulum using PID](#pid).

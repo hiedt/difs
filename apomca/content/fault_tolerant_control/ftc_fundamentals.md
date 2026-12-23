@@ -68,9 +68,8 @@ Fault tolerance is an ability to work fine under faults. In other words, a fault
 - prevent a fault from causing a failure (system level).
 - prevent a failure from causing a danger (eco-system level).
 
+(orthogonal-projection-theorem)=
 ````{prf:theorem} Orthogonal Projection Theorem
-:label: orthogonal-projection-theorem
-
 Given $y \in \mathbb R^n$ and linear subspace $S \subset \mathbb R^n$,
 there exists a unique solution to the minimization problem
 

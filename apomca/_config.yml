@@ -102,24 +102,20 @@ sphinx:
       sphinxproof:
         - "https://sphinx-proof.readthedocs.io/en/latest/"
         - null
-    # hoverxref_intersphinx:
-    #   - "sphinxproof"
-    #   - "ebp"
-    #   - "sphinx"
-    #   - "randomerror"
+    hoverxref_intersphinx:
+      - "ebp"
+      - "sphinx"
+      - "sphinxproof"
     hoverxref_roles:
-      - "term"
       - "doc"
       - "ref"
-      - "prf:ref"
-    hoverxref_domains:
-      - "prf"
+      - "term"
     hoverxref_auto_ref: true
     hoverxref_role_types:
+      doc: "modal"
       hoverxref: "modal"
       ref: "tooltip"
       term: "tooltip"
-      doc: "modal"
     hoverxref_mathjax: true
     mathjax3_config:
       tex:
