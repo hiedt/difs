@@ -433,9 +433,19 @@ div#searchbox p.highlight-link {
 }
 
 /* Hoverxref previews follow the active page theme. */
-.tooltipster-bookplus .tooltipster-box {
+.tooltipster-bookplus .tooltipster-box,
+.bookplus-modal .modal__container {
   background: var(--pst-color-background);
   border: 1px solid var(--pst-color-border);
+}
+
+.bookplus-modal .modal__close,
+.bookplus-modal .modal__btn {
+  color: var(--pst-color-text-base);
+}
+
+.bookplus-modal .modal__btn {
+  background: var(--pst-color-surface);
 }
 
 .tooltipster-bookplus .tooltipster-content {
@@ -445,6 +455,7 @@ div#searchbox p.highlight-link {
 }
 
 .tooltipster-bookplus .tooltipster-arrow,
-.tooltipster-bookplus .headerlink {
+.tooltipster-bookplus .headerlink,
+.bookplus-modal .headerlink {
   display: none;
 }
