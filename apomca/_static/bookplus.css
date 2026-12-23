@@ -143,6 +143,13 @@
     --chapter-thumb: color-mix(in srgb, var(--pst-color-text-muted) 60%, transparent);
   }
 
+  /* Keep the gutter in place so chapter titles don't shift on hover. */
+  @media (hover: hover) {
+    .bd-sidebar-primary:not(:hover) {
+      --chapter-thumb: transparent;
+    }
+  }
+
   .bd-sidebar-primary::-webkit-scrollbar {
     width: 10px;
   }
